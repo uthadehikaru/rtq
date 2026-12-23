@@ -34,7 +34,7 @@
                             </a>
                             @if(!$schedule->end_at || !$teacherPresent->leave_at)
                             @php
-                                $memberCount = $schedule->presents()->member()->count();
+                                $memberCount = $schedule->classMemberCount();
                                 $duration = app(\App\Services\BatchService::class)->getDuration($schedule->batch_id, $memberCount);
                                 $sizeType = $schedule->size_type;
                                 $presentCount = $schedule->presents()->present()->count();

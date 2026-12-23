@@ -85,7 +85,7 @@
                                     <td>{{ $schedule->start_at->format('H:i') }}</td>
                                     <td>{{ $schedule->end_at?->format('H:i') ?? '-' }}</td>
                                     <td>{{ $schedule->place }}</td>
-                                    <td>{{ $schedule->presents_count }} ({{ $schedule->getSizeType($schedule->presents_count) }})</td>
+                                    <td>{{ $schedule->members_label }} ({{ $schedule->size_type }})</td>
                                     <td class="text-center">
                                         <a href="{{ route('teacher.schedules.detail', $schedule->id) }}" class="text-primary">Detail</a>
                                     </td>

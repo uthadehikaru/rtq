@@ -32,7 +32,7 @@ class Teacher extends Component
 
     public function mount()
     {
-        $memberCount = $this->schedule->presents()->member()->count();
+        $memberCount = $this->schedule->classMemberCount();
         $this->duration = (new BatchService)->getDuration($this->schedule->batch_id, $memberCount);
         $this->size_type = $this->schedule->size_type;
         $this->presentCount = $this->schedule->presents()->present()->count();

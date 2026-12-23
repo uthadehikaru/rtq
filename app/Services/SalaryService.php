@@ -134,7 +134,7 @@ class SalaryService
 
                     $ratio = $present->user->teacher->status == 'training' ? 0.5 : 1;
                     $summary[$type]['total']++;
-                    $memberCount = $present->schedule->presents()->member()->count();
+                    $memberCount = $present->schedule->classMemberCount();
                     $sizeType = (new BatchService)->getSizeType($present->schedule->batch->course->type, $memberCount);
                     $rate = $this->getRate($type, $sizeType, $settings[$type], $memberCount);
                     $rate *= $ratio;

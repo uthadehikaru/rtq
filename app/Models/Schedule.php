@@ -48,7 +48,38 @@ class Schedule extends Model
 
     public function getSizeTypeAttribute()
     {
-        return (new BatchService)->getSizeType($this->batch->course->type, $this->presents()->member()->count());
+        return $this->getSizeType($this->classMemberCount());
+    }
+
+    /**
+     * Members that determine the class size. Operan (transferred) members are
+     * paid separately, so they never change the size of the class.
+     */
+    public function classMemberCount(): int
+    {
+        return $this->memberPresents()->where('is_transfer', false)->count();
+    }
+
+    public function operanCount(): int
+    {
+        return $this->memberPresents()->where('is_transfer', true)->count();
+    }
+
+    public function getMembersLabelAttribute(): string
+    {
+        $operan = $this->operanCount();
+
+        return $this->classMemberCount().($operan > 0 ? ' + '.$operan.' operan' : '');
+    }
+
+    /**
+     * Uses the presents already loaded, if any, to avoid a query per row in lists.
+     */
+    private function memberPresents()
+    {
+        return $this->relationLoaded('presents')
+            ? $this->presents->where('type', 'member')
+            : $this->presents()->member();
     }
 
     public function getSizeType($count)

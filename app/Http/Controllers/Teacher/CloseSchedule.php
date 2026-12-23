@@ -19,7 +19,7 @@ class CloseSchedule extends Controller
             return back()->with('error', 'Anda sudah absen keluar pada '.$present->leave_at->format('H:i'));
         }
 
-        $memberCount = $schedule->presents()->member()->count();
+        $memberCount = $schedule->classMemberCount();
         $duration = (new BatchService)->getDuration($schedule->batch_id, $memberCount);
         if (app()->isProduction() && Carbon::now()->diffInMinutes($present->attended_at) < $duration) {
             return back()->with('error', 'Belum diperbolehkan absen keluar, minimal jam '.$present->attended_at->addMinutes($duration)->format('H:i'));
